@@ -1,4 +1,8 @@
-f = open(r"path to the file 5_words.txt", "r")
+from pathlib import Path
+file_path = Path(__file__).parent / "5_words.txt"
+f = open(file_path, "r")
+
+
 global words
 words = ((f.read()).splitlines())
 from tkinter import *
@@ -232,7 +236,7 @@ def calculate():
     update_possibiltes(words)
     print(words)
     if len(list(set(words))) ==0:
-        info_skylt1.config(text=f"Ordet finns inte med i listan")
+        info_skylt1.config(text=f"No possible word")
     else:
         rankings = rankings[0]
         info_skylt1.config(text=f"Number of possibiliets: {len(list(set(words)))}")
